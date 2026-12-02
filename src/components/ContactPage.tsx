@@ -2224,6 +2224,7 @@ export function ContactPage({ onNavigate }: ContactPageProps) {
   }, []);
 
   const [isSubmitted, setIsSubmitted] = useState(false);
+  const [popupBlocked, setPopupBlocked] = useState(false);
 
   const projectTypes = [
     'Full-Stack Web App',
@@ -2264,7 +2265,20 @@ export function ContactPage({ onNavigate }: ContactPageProps) {
 *Details:* ${formData.details || 'N/A'}`;
 
     const whatsappUrl = `https://wa.me/916369078235?text=${encodeURIComponent(message)}`;
-    window.open(whatsappUrl, '_blank');
+    const draft = window.open('about:blank', '_blank');
+    if (!draft) {
+      setPopupBlocked(true);
+      return;
+    }
+    draft.opener = null;
+    try {
+      draft.location.replace(whatsappUrl);
+    } catch {
+      draft.close();
+      setPopupBlocked(true);
+      return;
+    }
+    setPopupBlocked(false);
     measureContact('contact_form_whatsapp_handoff');
 
     setIsSubmitted(true);
@@ -2510,6 +2524,12 @@ export function ContactPage({ onNavigate }: ContactPageProps) {
                   className="w-full bg-white/60 border border-white/60 rounded-xl p-3 text-xs text-neutral-950 placeholder-neutral-500 focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 backdrop-blur-md font-medium"
                 ></textarea>
               </div>
+
+              {popupBlocked && (
+                <p role="alert" className="text-sm text-neutral-900">
+                  Allow pop-ups for this site and select Send Project Request again to open your WhatsApp draft.
+                </p>
+              )}
 
               {/* Submit */}
               <button
