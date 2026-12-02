@@ -421,6 +421,7 @@ import { QuetaxEmblem } from './components/Logo';
 import { ScrollProgressBar } from './components/ScrollProgressBar';
 import { ScrollToTopButton } from './components/ScrollToTopButton';
 import { usePageSEO } from './components/PageSEO';
+import { AdMeasurementChoice } from './components/AdMeasurementChoice';
 import { ArrowLeft, Menu, X, ChevronRight, Home, Info, Terminal, Layers, Rocket, Sparkles, Clock, Send } from 'lucide-react';
 
 const VALID_PAGES: NavPage[] = ['home', 'about', 'services', 'work', 'projects', 'innovation', 'process', 'contact'];
@@ -831,6 +832,7 @@ export default function App() {
           </motion.div>
         </AnimatePresence>
       </div>
+      <AdMeasurementChoice page={currentPage} />
     </div>
   );
 }

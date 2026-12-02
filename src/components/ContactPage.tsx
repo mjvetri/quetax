@@ -2159,8 +2159,9 @@
 
 // export default ContactPage;
 import React, { useState, useRef, useEffect } from 'react';
+import { measureContact } from '../openaiMeasurement';
 import { motion } from 'motion/react';
-import { Send, CheckCircle2, MessageSquare, Mail, Calendar, Sparkles, Shield, Clock, MapPin, Building, ExternalLink, Image as ImageIcon, Instagram, Facebook, Youtube, Twitter, Video, Images, Play, Volume2, VolumeX, RotateCcw, Loader2 } from 'lucide-react';
+import { Send, CheckCircle2, MessageSquare, Mail, Phone, Calendar, Sparkles, Shield, Clock, MapPin, Building, ExternalLink, Image as ImageIcon, Instagram, Facebook, Youtube, Twitter, Video, Images, Play, Volume2, VolumeX, RotateCcw, Loader2 } from 'lucide-react';
 import tidelNeoMonument from '../assets/images/tidel_neo_villupuram_building_1787141840069.jpg';
 import tidelNeoDay from '../assets/images/tidel_neo_day_entrance_1787141870934.jpg';
 import tidelNeoCampus from '../assets/images/tidel_neo_campus_1787141621669.jpg';
@@ -2223,6 +2224,7 @@ export function ContactPage({ onNavigate }: ContactPageProps) {
   }, []);
 
   const [isSubmitted, setIsSubmitted] = useState(false);
+  const [popupBlocked, setPopupBlocked] = useState(false);
 
   const projectTypes = [
     'Full-Stack Web App',
@@ -2262,8 +2264,29 @@ export function ContactPage({ onNavigate }: ContactPageProps) {
 *Budget:* ${formData.budget}
 *Details:* ${formData.details || 'N/A'}`;
 
+    const submitter = (e.nativeEvent as SubmitEvent).submitter;
+    if (submitter instanceof HTMLButtonElement && submitter.value === 'email') {
+      window.location.href = 'mailto:contact@quetax.com?subject=QUETAX%20website%20enquiry&body=' + encodeURIComponent(message);
+      measureContact('contact_form_email_handoff');
+      return;
+    }
+
     const whatsappUrl = `https://wa.me/916369078235?text=${encodeURIComponent(message)}`;
-    window.open(whatsappUrl, '_blank');
+    const draft = window.open('about:blank', '_blank');
+    if (!draft) {
+      setPopupBlocked(true);
+      return;
+    }
+    draft.opener = null;
+    try {
+      draft.location.replace(whatsappUrl);
+    } catch {
+      draft.close();
+      setPopupBlocked(true);
+      return;
+    }
+    setPopupBlocked(false);
+    measureContact('contact_form_whatsapp_handoff');
 
     setIsSubmitted(true);
   };
@@ -2509,6 +2532,12 @@ export function ContactPage({ onNavigate }: ContactPageProps) {
                 ></textarea>
               </div>
 
+              {popupBlocked && (
+                <p role="alert" className="text-sm text-neutral-900">
+                  Allow pop-ups for this site and select Send Project Request again to open your WhatsApp draft.
+                </p>
+              )}
+
               {/* Submit */}
               <button
                 type="submit"
@@ -2516,6 +2545,9 @@ export function ContactPage({ onNavigate }: ContactPageProps) {
               >
                 <span>Send Project Request</span>
                 <Send className="w-4 h-4" />
+              </button>
+              <button type="submit" value="email" className="block text-xs font-bold text-blue-700 underline">
+                Open this enquiry in email
               </button>
             </form>
           )}
@@ -2539,6 +2571,16 @@ export function ContactPage({ onNavigate }: ContactPageProps) {
                   <div className="text-neutral-700 font-medium">General Inquiries</div>
                   <a href="mailto:contact@quetax.com" className="text-neutral-950 hover:text-blue-600 font-mono font-bold transition-colors">
                     contact@quetax.com
+                  </a>
+                </div>
+              </div>
+
+              <div className="flex items-start gap-2.5">
+                <Phone className="w-4 h-4 text-blue-700 shrink-0" />
+                <div>
+                  <div className="text-neutral-700 font-medium">Call QUETAX</div>
+                  <a href="tel:+916369078235" className="text-neutral-950 hover:text-blue-600 font-mono font-bold transition-colors">
+                    +91 63690 78235
                   </a>
                 </div>
               </div>
