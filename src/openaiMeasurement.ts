@@ -65,7 +65,7 @@ export function measurePage(page: string) {
   measure('page_viewed', { type: 'contents', contents: [{ id: page, content_type: 'page' }] });
 }
 
-export function measureContact(action: 'whatsapp_click' | 'contact_form_whatsapp_handoff' | 'email_click' | 'phone_click') {
+export function measureContact(action: 'whatsapp_click' | 'contact_form_whatsapp_handoff' | 'contact_form_email_handoff' | 'email_click' | 'phone_click') {
   measure('custom', { type: 'custom' }, action);
 }
 
