@@ -2159,6 +2159,7 @@
 
 // export default ContactPage;
 import React, { useState, useRef, useEffect } from 'react';
+import { measureContact } from '../openaiMeasurement';
 import { motion } from 'motion/react';
 import { Send, CheckCircle2, MessageSquare, Mail, Calendar, Sparkles, Shield, Clock, MapPin, Building, ExternalLink, Image as ImageIcon, Instagram, Facebook, Youtube, Twitter, Video, Images, Play, Volume2, VolumeX, RotateCcw, Loader2 } from 'lucide-react';
 import tidelNeoMonument from '../assets/images/tidel_neo_villupuram_building_1787141840069.jpg';
@@ -2264,6 +2265,7 @@ export function ContactPage({ onNavigate }: ContactPageProps) {
 
     const whatsappUrl = `https://wa.me/916369078235?text=${encodeURIComponent(message)}`;
     window.open(whatsappUrl, '_blank');
+    measureContact('contact_form_whatsapp_handoff');
 
     setIsSubmitted(true);
   };
