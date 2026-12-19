@@ -3,15 +3,18 @@ import { useState } from 'react';
 const approaches = {
   knowledge: {
     title: 'Answer from current documents.',
-    description: 'Build a private policy-answer API for your support desk. Retrieval-augmented generation (RAG) finds the relevant clause in an approved manual so staff can check the answer. When a policy changes, update the source and test the citation.'
+    description: 'Use retrieval-augmented generation (RAG) to find relevant passages in approved documents, then give staff an answer they can check against its source.',
+    fit: 'Your source material changes often or answers need to be traceable.'
   },
   behavior: {
     title: 'Teach a repeatable task.',
-    description: 'Fine-tune a model on reviewed examples when your team needs a consistent output, such as converting technician notes into service records. Compare it with a simpler prompt on examples the model has never seen.'
+    description: 'Fine-tune a model on reviewed examples when a prompt alone cannot produce a consistent result, such as turning technician notes into service records.',
+    fit: 'You have examples of the task and a clear way to judge the output.'
   },
   foundation: {
     title: 'Design a new foundation model.',
-    description: 'Start with a feasibility review of the data you can use, the compute you can support and the tasks that justify a new architecture. A pilot can test the tokenizer and training plan before a larger commitment.'
+    description: 'Start by checking the data, compute and evaluation plan. A small feasibility study can test the training approach before a larger commitment.',
+    fit: 'Existing models cannot meet an important requirement and you can support a larger training effort.'
   }
 };
 
@@ -32,14 +35,16 @@ export default function ApproachChooser() {
         <h2>Start with what your<br />model <em>needs to do.</em></h2>
       </div>
       <div className="choice-right">
-        <div className="choice-tabs" aria-label="Model requirements">
+        <div className="choice-tabs" role="group" aria-label="Choose what your model needs to do">
           {tabs.map(([key, label]) => (
             <button key={key} type="button" aria-pressed={selected === key} onClick={() => setSelected(key)}>{label}</button>
           ))}
         </div>
         <div className="choice-result" aria-live="polite">
+          <p className="eyebrow">A good fit when</p>
           <h3>{choice.title}</h3>
           <p>{choice.description}</p>
+          <p className="choice-fit">{choice.fit}</p>
         </div>
       </div>
     </section>

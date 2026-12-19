@@ -17,9 +17,9 @@ export default function ModelCatalogue() {
             <p className="eyebrow line-label">Foundation model services</p>
             <h2>The model development <em>catalogue.</em></h2>
           </div>
-          <p>Explore the 15 services behind a custom model, from the first training decision to the way it runs in production.</p>
+          <p>Explore 15 ways to shape a model, from architecture and training through deployment and day-to-day operations.</p>
         </div>
-        <div className="filter-row" aria-label="Filter model services">
+        <div className="filter-row" role="group" aria-label="Filter model services">
           {filters.map(([id, label]) => (
             <button key={id} type="button" aria-pressed={filter === id} onClick={() => setFilter(id)}>{label}</button>
           ))}
