@@ -1,20 +1,11 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://ai.google.dev/static/site-assets/images/share-ais-513315318.png" />
-</div>
+# QUETAX AI services website
 
-# Run and deploy your AI Studio app
+A responsive React and Vite landing page for QUETAX model development, AI agents, and engineering services.
 
-This contains everything you need to run your app locally.
+```sh
+npm install
+npm run dev
+npm run build
+```
 
-View your app in AI Studio: https://ai.studio/apps/c96c3bac-d029-4906-afbc-ddcbe1c23e82
-
-## Run Locally
-
-**Prerequisites:**  Node.js
-
-
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+Service descriptions live in `src/data/services.js`; page sections are in `src/components/`; styles are in `src/styles/site.css`. The project form opens a draft email to contact@quetax.com.
