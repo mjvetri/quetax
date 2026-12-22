@@ -24,7 +24,7 @@ export default function AgentCatalogue({ onPick }) {
               <p className="example"><strong>Example build</strong> {c.example}</p>
               <div className="cat-cols">
                 {c.columns.map((col) => (
-                  <section key={col.title}><h4>{col.title}</h4><OfferList services={col.services} /></section>
+                  <section key={col.title}><h3>{col.title}</h3><OfferList services={col.services} /></section>
                 ))}
               </div>
               <a className="pill light-pill" href="#brief" onClick={() => onPick(c.interest)}>{c.cta}</a>

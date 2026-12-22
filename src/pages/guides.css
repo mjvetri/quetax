@@ -14,6 +14,10 @@
 .guide .note,.guide .service-row,.guide article,.guide footer{border-top:1px solid var(--line);padding-block:2rem}
 .guide .note,.guide .service-row{grid-template-columns:1fr 2fr}
 .guide .note p{margin:0}
+.guide .pilot-review{margin:1.25rem 0 0;max-width:63ch}
+.guide .pilot-review div{border-top:1px solid var(--line);padding-top:.9rem;margin-top:.9rem}
+.guide .pilot-review dt{font-weight:650;color:var(--wine)}
+.guide .pilot-review dd{margin:.35rem 0 0;line-height:1.6;color:var(--muted)}
 .guide .decision{padding-bottom:3rem;align-items:center}
 .guide aside{background:var(--cream);padding:2rem;border-left:3px solid var(--copper)}
 .guide aside h2{font:700 .88rem/1.45 var(--sans);letter-spacing:.08em;text-transform:uppercase}
