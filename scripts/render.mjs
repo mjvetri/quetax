@@ -41,7 +41,7 @@ function documentFor(page, styles, body) {
 <meta name="description" content="${description}">
 <link rel="canonical" href="${url}">
 ${alternatives}
-<link rel="icon" type="image/png" href="/quetax-logo.png">
+<link rel="icon" type="image/png" href="/quetax-mark-200.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="QUETAX">
 <meta property="og:url" content="${url}">

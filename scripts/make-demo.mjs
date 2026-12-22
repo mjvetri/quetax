@@ -134,7 +134,7 @@ function copy(directory = '') {
         .replace(/<title>/i, '<title>QUETAX demo · ');
       if (!html.includes(safety) || !html.includes(reviewLink)) throw new Error('Preview controls missing in ' + file);
       write(file === 'index.html' ? 'preview/index.html' : file, html);
-    } else if (file === 'quetax-logo.png' || /^assets\/[A-Za-z0-9_-]+\.(?:css|js)$/.test(file)) {
+    } else if (file === 'quetax-logo.png' || file === 'quetax-mark-200.png' || /^assets\/[A-Za-z0-9_-]+\.(?:css|js)$/.test(file)) {
       mkdirSync(join(to, directory), {recursive:true});
       copyFileSync(join(from, file), join(to, file));
     }

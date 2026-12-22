@@ -101,8 +101,22 @@ test('search and answer crawlers share one policy, including wildcard readers', 
   };
   assert.equal(permits('/api/private/'), false);
   assert.equal(permits('/api/private/example'), false);
-  for (const path of [...html.keys(), '/sitemap.xml', '/quetax-logo.png']) {
+  for (const path of [...html.keys(), '/sitemap.xml', '/quetax-logo.png', '/quetax-mark-200.png']) {
     assert.ok(permits(path), path);
+  }
+});
+
+test('pages load a compact mark while sharing retains the original logo', () => {
+  const mark = readFileSync('dist/quetax-mark-200.png');
+  assert.ok(mark.length < 40 * 1024);
+  assert.equal(mark.readUInt32BE(16), 200);
+  assert.equal(mark.readUInt32BE(20), 200);
+  assert.ok(existsSync('dist/quetax-logo.png'));
+  for (const [path, page] of html) {
+    assert.match(page, /<link\b(?=[^>]*rel="icon")(?=[^>]*href="\/quetax-mark-200\.png")[^>]*>/);
+    assert.ok(page.includes('property="og:image" content="' + base + '/quetax-logo.png"'), path);
+    assert.ok(page.includes('src="/quetax-mark-200.png"'), path);
+    assert.doesNotMatch(page, /<img\b[^>]*src="\/quetax-logo\.png"/);
   }
 });
 
