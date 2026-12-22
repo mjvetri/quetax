@@ -17,7 +17,7 @@ export default function ModelCatalogue() {
             <p className="eyebrow line-label">Foundation model services</p>
             <h2>The model development <em>catalogue.</em></h2>
           </div>
-          <p>Explore 15 ways to shape a model, from architecture and training through deployment and day-to-day operations.</p>
+          <p>Explore 15 ways to shape a model, from architecture and training through deployment and day-to-day operations. <a href="/services/models/">Read the model guide</a>.</p>
         </div>
         <div className="filter-row" role="group" aria-label="Filter model services">
           {filters.map(([id, label]) => (

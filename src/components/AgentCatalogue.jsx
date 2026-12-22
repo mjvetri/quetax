@@ -20,6 +20,7 @@ export default function AgentCatalogue({ onPick }) {
             </summary>
             <div className="cat-expanded">
               <p className="lead-sm">{c.lead}</p>
+              <p><a href={`/services/${c.interest}/`}>Explore {c.name}</a></p>
               <p className="example"><strong>Example build</strong> {c.example}</p>
               <div className="cat-cols">
                 {c.columns.map((col) => (

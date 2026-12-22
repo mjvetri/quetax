@@ -1,0 +1,96 @@
+import { readFileSync, existsSync } from 'node:fs';
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { modelGroups, agentCategories } from '../src/data/services.js';
+
+const read = file => readFileSync('dist/' + file, 'utf8');
+const base = 'https://quetax.com';
+const urls = [...read('sitemap.xml').matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1]);
+const html = new Map(urls.map(url => {
+  const path = new URL(url).pathname;
+  assert.equal(url, base + path);
+  assert.match(path, /^\/(?:[a-z0-9-]+\/)*$/);
+  return [path, read(path.slice(1) + 'index.html')];
+}));
+const landing = html.get('/');
+const groups = [modelGroups, ...agentCategories.map(c => c.columns)];
+const services = ['models', ...agentCategories.map(c => c.interest)];
+const tags = (page, pattern) => [...page.matchAll(pattern)].map(m => m[1]);
+const graph = page => JSON.parse(page.match(/<script type="application\/ld\+json">(.+?)<\/script>/)[1])['@graph'];
+
+test('sitemap has unique destinations for all legacy pages and service families', () => {
+  assert.equal(urls.length, html.size);
+  for (const p of ['services', 'about', 'contact', 'work', 'process', 'innovation', 'projects', ...services.map(s => 'services/' + s)]) {
+    assert.ok(html.has('/' + p + '/'), p);
+  }
+  assert.equal(read('CNAME').trim(), 'quetax.com');
+});
+
+test('every page has a unique title, description, main heading and matching canonical and graph', () => {
+  const titles = new Set(), summaries = new Set();
+  for (const [path, page] of html) {
+    assert.deepEqual(tags(page, /<link rel="canonical" href="([^"]+)"/g), [base + path]);
+    assert.equal(tags(page, /<h1(\s|>)/g).length, 1, path);
+    const title = tags(page, /<title>([^<]+)<\/title>/g);
+    const desc = tags(page, /<meta name="description" content="([^"]+)"/g);
+    assert.equal(title.length, 1); assert.equal(desc.length, 1);
+    titles.add(title[0]); summaries.add(desc[0]);
+    assert.ok(graph(page).some(obj => obj['@id'] === base + path + '#page' && obj.url === base + path));
+    assert.ok(graph(page).some(obj => obj['@type'] === 'Organization' && obj.name === 'QUETAX'));
+    assert.ok(page.includes('property="og:url" content="' + base + path + '"'));
+    assert.ok(page.includes('property="og:image"') && page.includes('name="twitter:card"'));
+    assert.doesNotMatch(page, /noindex|name="keywords"/i);
+  }
+  assert.equal(titles.size, html.size); assert.equal(summaries.size, html.size);
+});
+
+test('service catalogue is present without JavaScript and has four service entities', () => {
+  let count = 0;
+  for (const [i, key] of services.entries()) {
+    const path = '/services/' + key + '/';
+    const guide = html.get(path);
+    assert.ok(landing.includes('href="' + path + '"'));
+    assert.ok(graph(guide).some(s => s['@type'] === 'Service' && s.url === base + path));
+    for (const row of groups[i].flatMap(g => g.services)) {
+      const name = row.name.replaceAll('&', '&amp;');
+      assert.ok(landing.includes(name) && guide.includes(name), name);
+      count++;
+    }
+  }
+  assert.equal(count, 59);
+});
+
+test('all internal hrefs, fragments and local assets resolve and every page is reachable from home', () => {
+  const seen = new Set(['/']);
+  for (const here of seen) {
+    const page = html.get(here);
+    for (const href of tags(page, /<(?:a|link|img|script)\s[^>]*?(?:href|src)="([^"]+)"/g)) {
+      const u = new URL(href, base + here);
+      if (u.origin !== base) continue;
+      if (!html.has(u.pathname)) {
+        assert.ok(/\.[\w]+$/.test(u.pathname) && existsSync('dist' + u.pathname), here + ' -> ' + href);
+        continue;
+      }
+      seen.add(u.pathname);
+      if (u.hash) assert.ok(html.get(u.pathname).includes('id="' + u.hash.slice(1) + '"'), href);
+    }
+  }
+  assert.equal(seen.size, html.size);
+});
+
+test('crawler rules share a private exclusion and discovery links cover guides', () => {
+  const robots = read('robots.txt');
+  assert.match(robots, /Sitemap: https:\/\/quetax\.com\/sitemap\.xml/);
+  for (const agent of ['*', 'OAI-SearchBot', 'Claude-SearchBot', 'PerplexityBot', 'Googlebot', 'Bingbot']) {
+    assert.ok(robots.split('\n\n').some(g => g.includes('User-agent: ' + agent + '\n') && g.includes('Disallow: /api/private/')));
+  }
+  for (const url of urls) assert.ok(read('llms.txt').includes(url));
+});
+
+test('contact options and the existing draft flow remain visible', () => {
+  assert.ok(landing.includes('id="project-form"') && landing.includes('id="brief"'));
+  for (const page of [landing, html.get('/contact/')]) {
+    assert.match(page, /mailto:contact@quetax\.com/);
+    assert.match(page, /https:\/\/wa\.me\/916369078235/);
+  }
+});

@@ -2,16 +2,17 @@ import '../styles/chrome.css';
 const logo = '/quetax-logo.png';
 
 const explore = [
-  ['#services', 'Model services'],
-  ['#catalogue', 'AI catalogue'],
-  ['#delivery', 'Engineering'],
-  ['#brief', 'Start a project'],
+  ['/services/', 'All services'],
+  ['/work/', 'Examples'],
+  ['/process/', 'Process'],
+  ['/about/', 'About QUETAX'],
+  ['/contact/', 'Contact'],
 ];
 const offers = [
-  ['#services', 'Foundation LLM & custom models'],
-  ['#catalogue', 'AI agent development'],
-  ['#catalogue', 'Agentic AI systems'],
-  ['#catalogue', 'Intelligent AI assistants'],
+  ['/services/models/', 'Foundation LLM & custom models'],
+  ['/services/agents/', 'AI agent development'],
+  ['/services/systems/', 'Agentic AI systems'],
+  ['/services/assistants/', 'Intelligent AI assistants'],
 ];
 
 export default function Footer() {
