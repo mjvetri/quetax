@@ -127,7 +127,7 @@ function copy(directory = '') {
     if (!item.isFile()) throw new Error('Unexpected file: ' + file);
     if (file.endsWith('.html')) {
       const html = read(file)
-        .replace(/<meta\b[^>]*name=["'](?:robots|google-site-verification)["'][^>]*>/gi, '')
+        .replace(/<meta\b[^>]*name=["'](?:robots|google-site-verification|msvalidate\.01)["'][^>]*>/gi, '')
         .replace(/(<a\s[^>]*?\bhref=)(["'])(.*?)\2/gi, (_, match, quote, href) => match + quote + safeHref(href) + quote)
         .replace(/<head\b[^>]*>/i, match => match + safety + reviewStyle + '<script src="/review.js"></script>')
         .replace(/<body\b[^>]*>/i, match => match + reviewLink)

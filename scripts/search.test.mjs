@@ -196,12 +196,14 @@ test('the homepage links to every pilot and the German directory without JavaScr
   }
 });
 
-test('Google verification stays on the homepage and all page summaries match the graph', () => {
+test('Search engine verification stays on the homepage and all page summaries match the graph', () => {
   const headings = new Set();
   for (const [path, page] of html) {
     const head = page.split('</head>')[0];
     const tokens = tags(head, /<meta name="google-site-verification" content="([^"]+)"/g);
     assert.equal(tokens.length, path === '/' ? 1 : 0, path);
+    const bing = tags(head, /<meta name="msvalidate\.01" content="([^"]+)"/g);
+    assert.equal(bing.length, path === '/' ? 1 : 0, path);
     const description = tags(head, /<meta name="description" content="([^"]+)"/g)[0];
     const node = graph(page).find(item => item['@id'] === base + path + '#page');
     assert.equal(node.description, description.replaceAll('&amp;', '&').replaceAll('&quot;', '"'), path);
