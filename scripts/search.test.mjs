@@ -101,22 +101,36 @@ test('search and answer crawlers share one policy, including wildcard readers', 
   };
   assert.equal(permits('/api/private/'), false);
   assert.equal(permits('/api/private/example'), false);
-  for (const path of [...html.keys(), '/sitemap.xml', '/quetax-logo.png', '/quetax-mark-200.png']) {
+  for (const path of [...html.keys(), '/sitemap.xml', '/quetax-logo.png', '/quetax-mark-112.png']) {
     assert.ok(permits(path), path);
   }
 });
 
+test('home embeds the same CSS that the guides load from a single shared asset', () => {
+  const link = /<link\b[^>]*rel="stylesheet"[^>]*href="([^"]+)"[^>]*>/g;
+  const styles = tags(html.get('/services/'), link);
+  assert.equal(styles.length, 1);
+  assert.match(styles[0], /^\/assets\/[\w-]+\.css$/);
+  const css = read(styles[0].slice(1));
+  assert.doesNotMatch(css, /@import|url\s*\(|<\/style/i);
+  assert.deepEqual(tags(landing, link), []);
+  assert.deepEqual(tags(landing.split('</head>')[0], /<style data-home-css>(.*?)<\/style>/gs), [css]);
+  for (const [path, page] of html) {
+    if (path !== '/') assert.deepEqual(tags(page, link), styles, path);
+  }
+});
+
 test('pages load a compact mark while sharing retains the original logo', () => {
-  const mark = readFileSync('dist/quetax-mark-200.png');
-  assert.ok(mark.length < 40 * 1024);
-  assert.equal(mark.readUInt32BE(16), 200);
-  assert.equal(mark.readUInt32BE(20), 200);
+  const mark = readFileSync('dist/quetax-mark-112.png');
+  assert.ok(mark.length < 8 * 1024);
+  assert.equal(mark.readUInt32BE(16), 112);
+  assert.equal(mark.readUInt32BE(20), 112);
   assert.ok(existsSync('dist/quetax-logo.png'));
   for (const [path, page] of html) {
-    assert.match(page, /<link\b(?=[^>]*rel="icon")(?=[^>]*href="\/quetax-mark-200\.png")[^>]*>/);
+    assert.match(page, /<link\b(?=[^>]*rel="icon")(?=[^>]*href="\/quetax-mark-112\.png")[^>]*>/);
     assert.ok(page.includes('property="og:image" content="' + base + '/quetax-logo.png"'), path);
-    assert.ok(page.includes('src="/quetax-mark-200.png"'), path);
-    assert.doesNotMatch(page, /<img\b[^>]*src="\/quetax-logo\.png"/);
+    assert.ok(page.includes('src="/quetax-mark-112.png"'), path);
+    assert.doesNotMatch(page, /<img\b[^>]*src="\/quetax-(?:logo|mark-200)\.png"/);
   }
 });
 

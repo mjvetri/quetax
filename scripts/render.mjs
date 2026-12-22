@@ -25,6 +25,18 @@ function schema({path, title, description, type = 'WebPage', lang = 'en'}) {
 }
 
 const escape = value => value.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('"', '&quot;');
+
+// Inline only Vite's small, self-contained CSS on the landing page. The guides
+// keep the same external stylesheet for reuse across page views.
+async function inlineHomeStyles(html, links) {
+  if (links.length !== 1) return html;
+  const asset = links[0].match(/^<link rel="stylesheet"(?: crossorigin)? href="(\/assets\/[\w-]+\.css)"\s*\/?>$/)?.[1];
+  if (!asset) return html;
+  const css = await readFile('dist' + asset, 'utf8');
+  if (Buffer.byteLength(css) > 32 * 1024 || /@import|url\s*\(|<\/style/i.test(css)) return html;
+  return html.replace(links[0], () => '<style data-home-css>' + css + '</style>');
+}
+
 function documentFor(page, styles, body) {
   const url = origin + page.path;
   const title = escape(page.title) + ' | QUETAX';
@@ -41,7 +53,7 @@ function documentFor(page, styles, body) {
 <meta name="description" content="${description}">
 <link rel="canonical" href="${url}">
 ${alternatives}
-<link rel="icon" type="image/png" href="/quetax-mark-200.png">
+<link rel="icon" type="image/png" href="/quetax-mark-112.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="QUETAX">
 <meta property="og:url" content="${url}">
@@ -79,7 +91,8 @@ try {
     title: home.match(/<title>(.+?)<\/title>/)[1].replaceAll('&amp;', '&'),
     description: home.match(/<meta name="description" content="([^"]+)"/)[1].replaceAll('&amp;', '&'),
   });
-  await writeFile('dist/index.html', home
+  const landing = await inlineHomeStyles(home, styles);
+  await writeFile('dist/index.html', landing
     .replace('</head>', () => rootData + '\n</head>')
     .replace('<div id="root"></div>', () => '<div id="root">' + html + '</div>'));
   for (const page of guides) {

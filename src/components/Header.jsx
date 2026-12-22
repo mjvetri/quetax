@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import '../styles/chrome.css';
-const logo = '/quetax-mark-200.png';
+const logo = '/quetax-mark-112.png';
 
 const links = [
   ['approach', 'Approach'],
