@@ -61,6 +61,14 @@ function Service({ service }) {
     <section className="decision"><div><h2>{question}</h2><p>{answer}</p>
       <p className="example-link">Pilot guide · <a href={project.path}>{project.title}</a></p></div>
       <aside><h2>Sample pilot check</h2><p>{test}</p></aside></section>
+    {service.interest === 'models' && <section className="pilot">
+      <h2>What do I need for an LLM fine-tuning quote?</h2>
+      <ol>
+        <li><h3>Show the expected output</h3><p>Use a fictional note such as “Pump P7 stopped. Cause unknown.” The record should show equipment ID P7, status stopped and a blank fault code.</p></li>
+        <li><h3>Describe the training data</h3><p>Estimate how many examples a specialist has checked, which languages you need and where the model must run. Keep customer records out of the brief.</p></li>
+        <li><h3>Define a passing result</h3><p>Set a limit on invented fault codes. Test the original and fine-tuned models on the same unseen notes. If both pass, compare review time and running cost.</p></li>
+      </ol>
+    </section>}
     {service.columns.map(group => <section key={group.title} className="service-row">
       <h2>{group.title}</h2><OfferList services={group.services} />
     </section>)}
