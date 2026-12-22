@@ -147,12 +147,16 @@ select:hover,textarea:hover{border-color:#a47a67}
 select:focus-visible,textarea:focus-visible{border-color:#7b2d33;outline:3px solid #7b2d3324;outline-offset:1px}
 select{margin-bottom:1.1rem;appearance:none;background-image:linear-gradient(45deg, transparent 50%,#744a3f 50%),linear-gradient(135deg,#744a3f 50%,transparent 50%);background-position:calc(100% - 19px) 52%,calc(100% - 13px) 52%;background-size:6px 6px;background-repeat:no-repeat;padding-right:2rem}
 textarea{resize:vertical;line-height:1.45;min-height:6rem;margin-bottom:.8rem}
-.brief-meta{display:flex;justify-content:space-between;gap:.75rem;margin:-.55rem 0 .85rem;color:#81736a;font-size:.72rem;line-height:1.4}
+.brief-meta{display:flex;justify-content:space-between;gap:.75rem;margin:-.55rem 0 .85rem;color:var(--muted);font-size:.78rem;line-height:1.4}
 .brief-meta span:last-child{flex:0 0 auto;font-variant-numeric:tabular-nums}
 .whatsapp-submit{gap:.65rem;margin-top:.25rem;background:#18834d;border-color:#18834d;box-shadow:0 8px 18px #18834d30}
 .whatsapp-submit:hover{background:#116b3e;border-color:#116b3e;transform:translateY(-1px);box-shadow:0 12px 22px #116b3e38}
 .whatsapp-submit:active{transform:translateY(0)}
 .whatsapp-arrow{font-size:1.2rem;font-weight:500;line-height:1;margin-left:.1rem}
+.whatsapp-submit,.email-submit{vertical-align:middle}
+.email-submit{margin:.25rem 0 0 .6rem;color:var(--wine);background:transparent}
+.email-submit:hover{color:white}
+#project-form button:disabled{opacity:.65;cursor:default}
 .form-note{font-size:.86rem;color:var(--muted);margin-top:.75rem;line-height:1.45}
 .form-note:empty{display:none}
 footer{background:white}
@@ -221,8 +225,8 @@ footer{background:white}
  .form-mark{width:38px;height:38px;flex-basis:38px}
  .form-intro h3{font-size:1.15rem}
  .form-whatsapp-number{font-size:.72rem}
- .whatsapp-submit{width:100%;justify-content:center;padding-inline:.9rem;font-size:.88rem}
- .brief-meta{font-size:.68rem}
+ .whatsapp-submit,.email-submit{width:100%;justify-content:center;padding-inline:.9rem;font-size:.88rem}
+ .email-submit{margin:.65rem 0 0}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 @media print{

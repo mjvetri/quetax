@@ -1,4 +1,5 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+import { agentCategories } from '../data/services.js';
 import Header from '../components/Header.jsx';
 import Hero from '../components/Hero.jsx';
 import ApproachChooser from '../components/ApproachChooser.jsx';
@@ -9,8 +10,12 @@ import ProjectBrief from '../components/ProjectBrief.jsx';
 import Footer from '../components/Footer.jsx';
 
 export default function Landing() {
-  // Shared so any call-to-action can preselect the project area in the form.
-  const [interest, setInterest] = useState('models');
+  // Keep server and initial client markup identical, then apply the guide's selection.
+  const [interest, setInterest] = useState(null);
+  useEffect(() => {
+    const requested = new URLSearchParams(window.location.search).get('interest');
+    setInterest(agentCategories.some(area => area.interest === requested) ? requested : 'models');
+  }, []);
 
   return (
     <div id="top">

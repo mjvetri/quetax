@@ -343,7 +343,7 @@ export const agentCategories = [
 export const engineering = [
   "AI Consulting & Solution Architecture",
   "Data Engineering & Model Training",
-  "Custom AI Application Development",
+  "Custom Software & AI Application Development",
   "API, MCP & A2A Integration",
   "Cloud & Private AI Infrastructure",
   "AI Security, Testing & Evaluation",
