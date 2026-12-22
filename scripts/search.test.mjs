@@ -168,3 +168,44 @@ test('no native brief field in URLs, two explicit draft controls and a static fa
   assert.match(form, /mailto:contact@quetax\.com/);
   assert.equal([...html.values()].join('').match(/custom software/gi)?.length, 1);
 });
+
+test('the homepage links to every pilot and the German directory without JavaScript', () => {
+  const paths = [...html.keys()].filter(path => path.startsWith('/solutions/'));
+  assert.equal(paths.length, 4);
+  for (const path of [...paths, '/de/leistungen/']) {
+    assert.ok(landing.includes('href="' + path + '"'), path);
+  }
+  for (const topic of ['document-qa', 'lead-qualification']) {
+    const page = html.get('/solutions/' + topic + '/');
+    assert.equal(tags(page, /<dt>([^<]+)<\/dt>/g).length, 3);
+    assert.equal(tags(page, /<dd>([^<]+)<\/dd>/g).length, 3);
+  }
+});
+
+test('Google verification stays on the homepage and all page summaries match the graph', () => {
+  const headings = new Set();
+  for (const [path, page] of html) {
+    const head = page.split('</head>')[0];
+    const tokens = tags(head, /<meta name="google-site-verification" content="([^"]+)"/g);
+    assert.equal(tokens.length, path === '/' ? 1 : 0, path);
+    const description = tags(head, /<meta name="description" content="([^"]+)"/g)[0];
+    const node = graph(page).find(item => item['@id'] === base + path + '#page');
+    assert.equal(node.description, description.replaceAll('&amp;', '&').replaceAll('&quot;', '"'), path);
+    const h1 = page.match(/<h1\b[^>]*>(.*?)<\/h1>/s)[1];
+    headings.add(h1.replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim().toLowerCase());
+  }
+  assert.equal(headings.size, html.size);
+});
+
+test('labels and headings support keyboard and screen reader navigation', () => {
+  for (const [path, page] of html) {
+    let last = 0;
+    for (const level of tags(page, /<h([1-6])\b/g).map(Number)) {
+      assert.ok(level <= last + 1, path + ' skips heading level after h' + last);
+      last = level;
+    }
+    for (const id of tags(page, /<(?:select|textarea|input)\b[^>]*\bid="([^"]+)"/g)) {
+      assert.ok(page.includes('for="' + id + '"'), id);
+    }
+  }
+});

@@ -74,7 +74,11 @@ try {
   const styles = home.match(/<link\b[^>]*rel="stylesheet"[^>]*>/g);
   if (!styles?.length || !home.includes('<div id="root"></div>')) throw Error('Unexpected Vite template');
   const html = renderToString(createElement(App));
-  const rootData = schema({ path: '/', title: home.match(/<title>(.+?)<\/title>/)[1].replaceAll('&amp;', '&') });
+  const rootData = schema({
+    path: '/',
+    title: home.match(/<title>(.+?)<\/title>/)[1].replaceAll('&amp;', '&'),
+    description: home.match(/<meta name="description" content="([^"]+)"/)[1].replaceAll('&amp;', '&'),
+  });
   await writeFile('dist/index.html', home
     .replace('</head>', () => rootData + '\n</head>')
     .replace('<div id="root"></div>', () => '<div id="root">' + html + '</div>'));

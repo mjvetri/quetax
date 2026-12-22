@@ -7,7 +7,16 @@ export const solutions = [
     question: 'Which enquiries should reach sales?',
     answer: 'Start with the criteria your sales team already uses. Capture the business problem, timing and requested action. Route explicit demo requests to a person. Ask one useful follow-up when a detail is missing. Keep support requests in the service queue.',
     sample: '“We need to connect two stores to one order system by June. Could we see how returns would work?”',
-    result: 'Route to integrations. Keep the June target, flag the missing store platforms and suggest a returns demo. Leave the budget blank.',
+    result: 'The buyer has a project and a target date. A salesperson still needs to know which platforms the stores use.',
+    worksheet: {
+      title: 'How would you score and route this B2B lead?',
+      intro: 'In this example, give one point each for a clear need, a target date and a demo request. Send support issues directly to the support team.',
+      rows: [
+        ['Lead score', '3 out of 3. The buyer wants an order integration by June and a demo of returns.'],
+        ['CRM owner', 'Keep the existing owner if the contact is known. Otherwise, route the enquiry to the integrations team.'],
+        ['Next action', 'Leave the budget blank. Ask “Which platforms do the two stores use?” A salesperson reviews the draft before it goes out.'],
+      ],
+    },
     checks: [
       ['A repeat enquiry', 'Match the contact against the CRM. Attach the new request to the right conversation and keep the current owner. Flag uncertain matches.'],
       ['An ambiguous enquiry', 'If a visitor asks for help with a past order, hand it to support. Check how often the agent misroutes these requests.'],
@@ -25,6 +34,15 @@ export const solutions = [
     answer: 'Yes, if the system can identify the reader and retrieve only pages that person may see. A retrieval service finds relevant passages before the model writes the answer. Keep the source title, edition and page number alongside each passage so a reviewer can check the result.',
     sample: 'A fictional manual says “Inspect filter A every 90 days” on page 12. A technician asks when to replace it.',
     result: 'Quote the inspection interval with the manual link. Explain that the excerpt gives no replacement interval and refer the question to maintenance.',
+    worksheet: {
+      title: 'How would you score a RAG answer?',
+      intro: 'Suppose the assistant says “Replace the filter every 90 days” and links to page 12. A reviewer can score the same reply on three separate checks.',
+      rows: [
+        ['Answer accuracy', 'Fail. The reply confuses inspection with replacement.'],
+        ['Citation support', 'Fail. The link opens the right page, but the passage does not support the replacement advice.'],
+        ['Handling missing information', 'Fail. A passing answer would state that the replacement interval is missing and direct the technician to maintenance.'],
+      ],
+    },
     checks: [
       ['A revised handbook', 'Replace a policy with a newer edition. Check that search finds the current copy and the link opens the passage used in the answer.'],
       ['A restricted file', 'Ask the same question under two roles. The restricted role must receive neither a quote nor a title from the protected document.'],
@@ -76,6 +94,15 @@ export function Solution({ item, service }) {
       <div><h2>{item.question}</h2><p>{item.answer}</p></div>
       <aside><h2>Example scenario</h2><p>{item.sample}</p><p>{item.result}</p></aside>
     </section>
+    {item.worksheet && <section className="note">
+      <h2>{item.worksheet.title}</h2>
+      <div>
+        <p>{item.worksheet.intro}</p>
+        <dl className="pilot-review">{item.worksheet.rows.map(([label, value]) =>
+          <div key={label}><dt>{label}</dt><dd>{value}</dd></div>
+        )}</dl>
+      </div>
+    </section>}
     <section className="pilot">
       <h2>Three tests for a pilot</h2>
       <ol>{item.checks.map(([title, text]) => <li key={title}><h3>{title}</h3><p>{text}</p></li>)}</ol>

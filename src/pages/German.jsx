@@ -31,6 +31,10 @@ export const germanPage = {
       <h2>Wie testen wir das im Pilotprojekt?</h2>
       <p>Angenommen, Ihr Kundendienst in Deutschland soll Rückrufwünsche auf Deutsch und Englisch erfassen. Spielen Sie drei Anrufe durch. Beim ersten ist die Nummer vollständig, beim zweiten fehlt die Vorwahl, beim dritten korrigiert der Anrufer eine Ziffer. Prüfen Sie, ob der Assistent bei Unklarheiten nachfragt und nur die bestätigte Nummer ins CRM übernimmt. <a href="/?interest=assistants#brief" hrefLang="en">Pilotprojekt anfragen (Formular auf Englisch)</a></p>
     </section>
+    <section className="note">
+      <h2>Was bestimmt Kosten und Dauer eines KI-Projekts?</h2>
+      <p>Ein Assistent kann einen Rückrufwunsch zunächst als Entwurf erfassen. Soll er den Eintrag direkt im CRM anlegen, müssen wir auch Zugriffsrechte, Pflichtfelder und doppelte Einträge prüfen. Jede zusätzliche Sprache braucht eigene Tests. Für den Zeitplan ist wichtig, wann ein Testzugang bereitsteht. Die laufenden Kosten hängen unter anderem vom Hosting und von der Zahl und Dauer der Anrufe ab.</p>
+    </section>
     <section className="note" id="anfrage">
       <h2>Was braucht QUETAX für ein Angebot?</h2>
       <p>Beschreiben Sie die Aufgabe, die beteiligten Systeme und die Zahl der Vorgänge pro Monat. Nennen Sie ein Beispiel für ein gutes Ergebnis und einen Fall, den Ihr Team selbst übernehmen soll. Schreiben Sie an <a href="mailto:contact@quetax.com">contact@quetax.com</a>. Verwenden Sie dafür fiktive Daten und lassen Sie vertrauliche Angaben weg.</p>

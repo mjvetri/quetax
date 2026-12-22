@@ -28,7 +28,7 @@ const choices = {
 };
 
 const services = [{
-  interest: 'models', name: 'Foundation LLM & Custom Model Development',
+  interest: 'models', name: 'Custom language models, RAG and fine-tuning',
   lead: 'Choose between adapting an existing model, retrieving trusted information and training from scratch. Compare the options on one task before committing to a training plan.',
   columns: modelGroups,
   example: 'A service-note reader. Turns a technician’s notes into a structured record and flags missing fields.',

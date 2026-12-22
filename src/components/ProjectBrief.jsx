@@ -37,7 +37,7 @@ export default function ProjectBrief({ interest, onInterestChange }) {
           <p className="eyebrow line-label">Start your AI project</p>
           <h2>Let’s make your<br />next idea <em>real.</em></h2>
           <p>Share what you’re exploring. We’ll use your note to start a practical conversation about the right approach, a first step, and what a useful pilot could look like.</p>
-          <div className="brief-points" aria-label="Helpful details for your enquiry">
+          <div className="brief-points" role="group" aria-label="Helpful details for your enquiry">
             <div><span>01</span><p>Who will use it?</p></div>
             <div><span>02</span><p>What should it help with?</p></div>
             <div><span>03</span><p>What would a good result be?</p></div>
@@ -52,7 +52,7 @@ export default function ProjectBrief({ interest, onInterestChange }) {
             <span className="form-mark" aria-hidden="true">Q</span>
             <div className="form-heading"><p className="form-kicker">A good place to start</p><h3>Tell us what you have in mind.</h3></div>
           </div>
-          <a className="form-whatsapp-number" href={`https://wa.me/${WHATSAPP}`} aria-label="Open WhatsApp chat with QUETAX at plus 91 63690 78235">
+          <a className="form-whatsapp-number" href={`https://wa.me/${WHATSAPP}`}>
             <span className="online-dot" aria-hidden="true" /> WhatsApp <strong>+91 63690 78235</strong><span aria-hidden="true">{'\u2197'}</span>
           </a>
           <label htmlFor="interest">Project area</label>

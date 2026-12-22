@@ -28,7 +28,10 @@ export default function Footer() {
 
           <nav className="foot-col" aria-label="Explore">
             <h2>Explore</h2>
-            <ul>{explore.map(([href, label]) => <li key={label}><a href={href}>{label}</a></li>)}</ul>
+            <ul>
+              {explore.map(([href, label]) => <li key={label}><a href={href}>{label}</a></li>)}
+              <li><a href="/de/leistungen/" hrefLang="de" lang="de">Leistungen auf Deutsch</a></li>
+            </ul>
           </nav>
 
           <nav className="foot-col" aria-label="What we build">

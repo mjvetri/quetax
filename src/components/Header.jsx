@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import '../styles/chrome.css';
 const logo = '/quetax-mark-200.png';
 
@@ -12,6 +12,7 @@ const links = [
 export default function Header() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  const menuButton = useRef(null);
   const [active, setActive] = useState('');
 
   // Tighten the bar and deepen its shadow once the page moves.
@@ -36,7 +37,11 @@ export default function Header() {
 
   useEffect(() => {
     if (!open) return;
-    const onKey = (e) => e.key === 'Escape' && setOpen(false);
+    const onKey = (e) => {
+      if (e.key !== 'Escape') return;
+      setOpen(false);
+      menuButton.current?.focus();
+    };
     document.addEventListener('keydown', onKey);
     return () => document.removeEventListener('keydown', onKey);
   }, [open]);
@@ -62,7 +67,7 @@ export default function Header() {
         </a>
 
         <button
-          type="button" className="float-toggle" aria-expanded={open} aria-controls="float-menu"
+          ref={menuButton} type="button" className="float-toggle" aria-expanded={open} aria-controls="float-menu"
           aria-label={open ? 'Close menu' : 'Open menu'} onClick={() => setOpen(!open)}
         >
           <span /><span /><span />

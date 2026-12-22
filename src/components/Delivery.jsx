@@ -7,6 +7,15 @@ export default function Delivery() {
         <p className="eyebrow line-label">Delivery capabilities</p>
         <h2>End-to-end<br /><em>AI engineering.</em></h2>
         <p className="quiet">Bring us a business outcome and a representative example. We can scope the data, integration work and tests your pilot will need.</p>
+        <nav className="pilot-links" aria-label="Pilot guides">
+          <h3>Explore a pilot</h3>
+          <ul>
+            <li><a href="/solutions/document-qa/">Answer questions from PDFs</a></li>
+            <li><a href="/solutions/lead-qualification/">Route sales enquiries to a CRM</a></li>
+            <li><a href="/solutions/invoice-matching/">Match invoices to orders</a></li>
+            <li><a href="/solutions/voice-booking/">Book appointments by phone</a></li>
+          </ul>
+        </nav>
       </div>
       <div className="delivery-work">
         <ol className="delivery-steps" aria-label="Project path">
