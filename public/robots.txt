@@ -1,12 +1,12 @@
 # QUETAX public pages. All agents share the same exclusions.
-# Explicit groups also apply the private path rule to named crawlers.
+# Keep specific exclusions first for clients that stop at the first match.
 User-agent: Googlebot
 User-agent: Bingbot
 User-agent: OAI-SearchBot
 User-agent: Claude-SearchBot
 User-agent: PerplexityBot
 User-agent: *
-Allow: /
 Disallow: /api/private/
+Allow: /
 
 Sitemap: https://quetax.com/sitemap.xml

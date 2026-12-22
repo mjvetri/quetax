@@ -78,13 +78,32 @@ test('all internal hrefs, fragments and local assets resolve and every page is r
   assert.equal(seen.size, html.size);
 });
 
-test('crawler rules share a private exclusion and discovery links cover guides', () => {
+test('discovery links cover all guides and point to the site sitemap', () => {
   const robots = read('robots.txt');
   assert.match(robots, /Sitemap: https:\/\/quetax\.com\/sitemap\.xml/);
-  for (const agent of ['*', 'OAI-SearchBot', 'Claude-SearchBot', 'PerplexityBot', 'Googlebot', 'Bingbot']) {
-    assert.ok(robots.split('\n\n').some(g => g.includes('User-agent: ' + agent + '\n') && g.includes('Disallow: /api/private/')));
-  }
   for (const url of urls) assert.ok(read('llms.txt').includes(url));
+});
+
+test('search and answer crawlers share one policy, including wildcard readers', () => {
+  // Check our simple prefix-only policy, including clients that stop at the first match.
+  const lines = read('robots.txt').split(/\r?\n/).map(s => s.split('#')[0].trim()).filter(Boolean);
+  const firstRule = lines.findIndex(s => /^(allow|disallow):/i.test(s));
+  assert.ok(firstRule > 0);
+  const agents = lines.slice(0, firstRule);
+  for (const name of ['*', 'OAI-SearchBot', 'Claude-SearchBot', 'PerplexityBot', 'Googlebot', 'Bingbot']) {
+    assert.ok(agents.includes('User-agent: ' + name), name);
+  }
+  const rules = lines.slice(firstRule).filter(s => !/^sitemap:/i.test(s));
+  for (const line of rules) assert.match(line, /^(?:Allow|Disallow): \/[^*$]*$/);
+  const permits = path => {
+    const first = rules.find(rule => path.startsWith(rule.split(': ')[1]));
+    return !first || first.startsWith('Allow:');
+  };
+  assert.equal(permits('/api/private/'), false);
+  assert.equal(permits('/api/private/example'), false);
+  for (const path of [...html.keys(), '/sitemap.xml', '/quetax-logo.png']) {
+    assert.ok(permits(path), path);
+  }
 });
 
 test('contact options and the existing draft flow remain visible', () => {
