@@ -1,5 +1,7 @@
 import { modelGroups, agentCategories } from '../data/services.js';
 import OfferList from '../components/OfferList.jsx';
+import { germanPage } from './German.jsx';
+import { Solution, solutions } from './Solutions.jsx';
 
 // Examples describe possible pilots, never completed client work.
 const choices = {
@@ -37,6 +39,13 @@ const nav = [
   ['/projects/', 'Project brief'], ['/innovation/', 'Experiments'], ['/about/', 'About'], ['/contact/', 'Contact'],
 ];
 
+function SolutionLinks() {
+  return <section className="use-cases" id="solutions">
+    <h2>What do you want to automate?</h2>
+    <ul>{solutions.map(item => <li key={item.path}><a href={item.path}>{item.title}</a></li>)}</ul>
+  </section>;
+}
+
 function ServiceIndex({ examples = false }) {
   return <div className="directory">{services.map(s =>
     <article key={s.path}><h2><a href={s.path}>{s.name}</a></h2>
@@ -47,13 +56,15 @@ function ServiceIndex({ examples = false }) {
 
 function Service({ service }) {
   const [question, answer, test] = choices[service.interest];
+  const project = solutions.find(item => item.interest === service.interest);
   return <>
-    <section className="decision"><div><h2>{question}</h2><p>{answer}</p></div>
+    <section className="decision"><div><h2>{question}</h2><p>{answer}</p>
+      <p className="example-link">Pilot guide · <a href={project.path}>{project.title}</a></p></div>
       <aside><h2>Sample pilot check</h2><p>{test}</p></aside></section>
     {service.columns.map(group => <section key={group.title} className="service-row">
       <h2>{group.title}</h2><OfferList services={group.services} />
     </section>)}
-    <p className="related">Compare <a href="/services/">all four approaches</a> or see <a href="/work/">example projects and tests</a>.</p>
+    <p className="related">Compare <a href="/services/">all four approaches</a> or <a href={'/?interest=' + service.interest + '#brief'}>request a project quote</a>.</p>
   </>;
 }
 
@@ -63,18 +74,23 @@ function Notes({ items }) {
 
 export const guides = [
   ...services.map(s => ({
-    path: s.path, title: s.name, description: s.lead, type: 'Service',
+    path: s.path, title: s.name, description: s.lead, type: 'Service', interest: s.interest,
     content: <Service service={s} />,
   })),
+  ...solutions.map(item => ({
+    path: item.path, title: item.title, description: item.description, interest: item.interest,
+    content: <Solution item={item} service={services.find(s => s.interest === item.interest)} />,
+  })),
+  germanPage,
   {
     path: '/services/', title: 'AI engineering services', type: 'CollectionPage',
     description: 'Compare four ways to build with QUETAX. Start with what your team needs to do, then look at the specific capabilities and tests for each approach.',
-    content: <ServiceIndex />,
+    content: <><SolutionLinks /><ServiceIndex /></>,
   },
   {
     path: '/work/', title: 'What could a pilot look like?',
     description: 'Explore four illustrative projects and the tests you could use to judge them. These examples describe design choices and carry no client performance claims.',
-    content: <ServiceIndex examples />,
+    content: <><ServiceIndex examples /><SolutionLinks /></>,
   },
   {
     path: '/projects/', title: 'Plan your first project',
@@ -117,23 +133,30 @@ export const guides = [
     content: <Notes items={[
       ['Email', <a href="mailto:contact@quetax.com">contact@quetax.com</a>],
       ['WhatsApp', <><a href="https://wa.me/916369078235">+91 63690 78235</a> opens WhatsApp. Review your message there before sending.</>],
-      ['Prepare a brief', <>Use the <a href="/projects/">project questions</a> or open the <a href="/#brief">guided enquiry form</a> to prepare a WhatsApp draft.</>],
+      ['Prepare a brief', <>Use the <a href="/projects/">project questions</a> or open the <a href="/#brief">guided enquiry form</a> to prepare an email or WhatsApp draft.</>],
     ]}/>,
   },
 ];
 
 export function Guide({ page }) {
+  const de = page.lang === 'de';
+  const brief = page.interest ? '/?interest=' + page.interest + '#brief'
+    : de ? '#anfrage' : page.path === '/contact/' ? '/#brief' : '/contact/';
   return <div className="guide">
-    <a className="skip" href="#main">Skip to content</a>
+    <a className="skip" href="#main">{de ? 'Zum Inhalt' : 'Skip to content'}</a>
     <header><a className="wordmark" href="/"><img src="/quetax-logo.png" width="44" height="44" alt="" /> QUETAX</a>
-      <a href="/services/">All services</a><a className="pill" href={page.path === '/contact/' ? '/#brief' : '/contact/'}>Start a project</a></header>
+      {page.path === '/services/' ? <a href={germanPage.path} hrefLang="de" lang="de">Deutsch</a>
+        : <a href="/services/" hrefLang="en" lang="en">{de ? 'English' : 'All services'}</a>}
+      <a className="pill" href={brief}>{de ? 'Projekt anfragen' : 'Start a project'}</a></header>
     <main id="main">
-      <div className="intro"><p className="eyebrow">QUETAX &nbsp; / &nbsp; AI Engineering</p>
+      <div className="intro"><p className="eyebrow">QUETAX &nbsp; / &nbsp; {de ? 'KI-Entwicklung' : 'AI Engineering'}</p>
         <h1>{page.title}</h1><p>{page.description}</p></div>
       {page.content}
     </main>
-    <footer><nav aria-label="Explore QUETAX">{nav.map(([path, label]) =>
-      <a key={path} href={path} aria-current={path === page.path ? 'page' : undefined}>{label}</a>)}</nav>
+    <footer>{de ? <a href="/services/" hrefLang="en">Alle Leistungen auf Englisch</a> :
+      <nav aria-label="Explore QUETAX">{nav.map(([path, label]) =>
+        <a key={path} href={path} aria-current={path === page.path ? 'page' : undefined}>{label}</a>)}
+        <a href={germanPage.path} hrefLang="de" lang="de">Deutsch</a></nav>}
       <a href="mailto:contact@quetax.com">contact@quetax.com</a></footer>
   </div>;
 }

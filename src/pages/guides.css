@@ -21,7 +21,19 @@
 .guide footer{background:none;color:var(--wine);justify-content:space-between}
 .guide nav{gap:1.15rem}
 .guide [aria-current]{font-weight:700}
+.guide aside p+p,.guide .example-link,.guide .note .pill{margin-top:1.1rem}
+.guide .use-cases,.guide .pilot{padding:2rem 0;border-top:1px solid var(--line)}
+.guide .use-cases ul,.guide .pilot ol{padding:0;list-style:none;display:grid;gap:1rem 2rem;margin:1.6rem 0 0}
+.guide .use-cases ul{grid-template-columns:repeat(2,minmax(0,1fr))}
+.guide .use-cases a,.guide .example-link a,.guide .related a{color:var(--wine);font-weight:600;line-height:1.5}
+.guide .pilot ol{grid-template-columns:repeat(3,minmax(0,1fr));margin-bottom:1.8rem;counter-reset:example}
+.guide .pilot li{counter-increment:example;border-top:2px solid var(--copper);padding-top:1rem}
+.guide .pilot h3{line-height:1.35;letter-spacing:-.015em;margin-bottom:.65rem}
+.guide .pilot h3:before{content:counter(example,decimal-leading-zero);display:block;color:var(--copper);font-size:.86rem;margin-bottom:.65rem}
+.guide .note .pill{text-align:center}
+.guide .directory article{padding-inline:0}
 @media(max-width:760px){
+  .guide .use-cases ul,.guide .pilot ol{grid-template-columns:1fr}
   .guide header{gap:.8rem;font-size:.94rem}
   .guide .wordmark{width:100%}
   .guide .decision,.guide .directory,.guide .note,.guide .service-row,.guide .offer-list{grid-template-columns:1fr;gap:1.3rem}

@@ -94,3 +94,44 @@ test('contact options and the existing draft flow remain visible', () => {
     assert.match(page, /https:\/\/wa\.me\/916369078235/);
   }
 });
+
+test('each pilot links its service to the right brief and includes three checks', () => {
+  for (const [topic, interest] of Object.entries({
+    'lead-qualification': 'agents', 'document-qa': 'models',
+    'invoice-matching': 'systems', 'voice-booking': 'assistants',
+  })) {
+    const path = '/solutions/' + topic + '/';
+    const guide = html.get('/services/' + interest + '/');
+    assert.ok(guide.includes('href="' + path + '"'));
+    const page = html.get(path);
+    assert.equal(tags(page, /<li><h3>([^<]+)/g).length, 3, path);
+    for (const doc of [guide, page]) {
+      assert.ok(doc.includes('href="/?interest=' + interest + '#brief">Start a project</a>'));
+    }
+    assert.ok(page.includes('What affects the quote?'));
+  }
+});
+
+test('alternate links are reciprocal and limited to the two localised directories', () => {
+  const editions = { en: '/services/', de: '/de/leistungen/' };
+  for (const [path, page] of html) {
+    const lang = path === editions.de ? 'de' : 'en';
+    assert.ok(page.includes('<html lang="' + lang + '">'));
+    assert.equal(graph(page).find(item => item['@id'] === base + path + '#page').inLanguage, lang);
+    const links = tags(page, /<link rel="alternate" hreflang="([^"]+" href="[^"]+)"/g);
+    const expected = Object.values(editions).includes(path)
+      ? Object.entries(editions).map(([locale, route]) => locale + '" href="' + base + route) : [];
+    assert.deepEqual(links, expected, path);
+  }
+});
+
+test('no native brief field in URLs, two explicit draft controls and a static fallback', () => {
+  const form = landing.match(/<form id="project-form".*?<\/form>/s)[0];
+  assert.match(form, /action="\/contact\/"/);
+  assert.doesNotMatch(form, /<(?:textarea|select|input)\b[^>]*\sname=/);
+  for (const channel of ['whatsapp', 'email']) {
+    assert.ok(form.includes('type="submit" value="' + channel + '" disabled'));
+  }
+  assert.match(form, /mailto:contact@quetax\.com/);
+  assert.equal([...html.values()].join('').match(/custom software/gi)?.length, 1);
+});

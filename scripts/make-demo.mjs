@@ -39,7 +39,12 @@ const labels = {
   '/services/agents/': 'AI agents', '/services/systems/': 'Agentic systems',
   '/services/assistants/': 'AI assistants', '/about/': 'About QUETAX',
   '/contact/': 'Contact', '/process/': 'Delivery process', '/work/': 'Work',
-  '/projects/': 'Projects', '/innovation/': 'Innovation'
+  '/projects/': 'Projects', '/innovation/': 'Innovation',
+  '/de/leistungen/': 'Services in German',
+  '/solutions/lead-qualification/': 'AI lead qualification',
+  '/solutions/document-qa/': 'Document answers with citations',
+  '/solutions/invoice-matching/': 'Invoice matching',
+  '/solutions/voice-booking/': 'Voice appointment booking'
 };
 const pages = urls.map(path => {
   const html = read(path.slice(1) + 'index.html');
@@ -144,7 +149,8 @@ const nav = rows => rows.map(({path, label, types}) => `
     <span class="type">${escape(types.includes('Service') ? 'Service' : types.find(t => /Page$/.test(t)) || types[0] || 'No schema')}</span>
   </a>`).join('');
 const services = pages.filter(item => item.path.startsWith('/services/'));
-const other = pages.filter(item => !services.includes(item));
+const solutions = pages.filter(item => item.path.startsWith('/solutions/'));
+const other = pages.filter(item => !services.includes(item) && !solutions.includes(item));
 const serviceEntry = services.find(page => page.path === '/services/') || services[0];
 const count = pages.length;
 const schemaCount = pages.filter(page => page.types.length).length;
@@ -191,13 +197,14 @@ footer{flex-wrap:wrap;padding:1.45rem 0 2.5rem;border-top:1px solid var(--line);
 <body><header><div class="brand">QUETAX</div><span class="tag">Team review</span></header>
 <main><section class="intro">
   <div><h1>Search <em>preview</em></h1>
-  <p>Follow a service from the homepage to an enquiry. Try a fictional brief. The preview blocks outgoing messages.</p>
+  <p>Open a pilot guide and choose Start a project. Check the selected service and try a fictional brief by email or WhatsApp. The preview blocks outgoing messages.</p>
   <nav class="buttons" aria-label="Start reviewing"><a href="/preview/">Open homepage</a>${serviceEntry ? '<a href="' + serviceEntry.path + '">View services</a>' : ''}</nav></div>
   <dl><div><dt>Sitemap URLs</dt><dd>${count}</dd></div><div><dt>With JSON-LD</dt><dd>${schemaCount}<small>/${count}</small></dd></div><div><dt>Canonical match</dt><dd>${canonicalCount}<small>/${count}</small></dd></div></dl>
 </section>
 <div class="note"><strong>Build checks only.</strong> Counts reflect the proposed sitemap, structured data and canonical links in this snapshot. Search indexing, rankings and AI citations remain unverified.</div>
 <div class="groups">
-${services.length ? '<section><h2>Services</h2>' + nav(services) + '</section>' : ''}
+<div>${solutions.length ? '<section><h2>Pilot guides</h2>' + nav(solutions) + '</section>' : ''}
+${services.length ? '<section style="margin-top:2.5rem"><h2>Services</h2>' + nav(services) + '</section>' : ''}</div>
 <section><h2>Site pages</h2>${nav(other)}</section>
 </div>
 </main>

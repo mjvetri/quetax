@@ -10,11 +10,11 @@ const org = { '@type': 'Organization', '@id': origin + '/#organization', name: '
 const site = { '@type': 'WebSite', '@id': origin + '/#website', url: origin + '/',
   name: org.name, publisher: { '@id': org['@id'] } };
 const json = data => JSON.stringify(data).replaceAll('<', '\\u003c');
-function schema({path, title, description, type = 'WebPage'}) {
+function schema({path, title, description, type = 'WebPage', lang = 'en'}) {
   const url = origin + path;
   const service = type === 'Service';
   const page = { '@type': service ? 'WebPage' : type, '@id': url + '#page',
-    url, name: title, description, inLanguage: 'en', isPartOf: { '@id': site['@id'] } };
+    url, name: title, description, inLanguage: lang, isPartOf: { '@id': site['@id'] } };
   const graph = [org, site, page];
   if (service) {
     page.mainEntity = { '@id': url + '#service' };
@@ -29,14 +29,18 @@ function documentFor(page, styles, body) {
   const url = origin + page.path;
   const title = escape(page.title) + ' | QUETAX';
   const description = escape(page.description);
+  const alternatives = ['/services/', '/de/leistungen/'].includes(page.path) ?
+    ['<link rel="alternate" hreflang="en" href="' + origin + '/services/">',
+     '<link rel="alternate" hreflang="de" href="' + origin + '/de/leistungen/">'].join('\n') : '';
   return `<!doctype html>
-<html lang="en">
+<html lang="${page.lang || 'en'}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${title}</title>
 <meta name="description" content="${description}">
 <link rel="canonical" href="${url}">
+${alternatives}
 <link rel="icon" type="image/png" href="/quetax-logo.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="QUETAX">
