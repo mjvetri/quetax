@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import '../styles/chrome.css';
-const logo = '/quetax-logo.png';
+const logo = '/quetax-mark-200.png';
 
 const links = [
   ['approach', 'Approach'],
@@ -47,7 +47,7 @@ export default function Header() {
     <header className={`float-nav${scrolled ? ' is-scrolled' : ''}${open ? ' is-open' : ''}`}>
       <div className="float-bar">
         <a className="float-brand" href="#top" aria-label="QUETAX home" onClick={close}>
-          <img src={logo} height="44" alt="QUETAX" />
+          <img src={logo} width="44" height="44" alt="QUETAX" />
         </a>
 
         <nav className="float-links" aria-label="Page">

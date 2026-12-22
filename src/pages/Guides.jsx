@@ -144,7 +144,7 @@ export function Guide({ page }) {
     : de ? '#anfrage' : page.path === '/contact/' ? '/#brief' : '/contact/';
   return <div className="guide">
     <a className="skip" href="#main">{de ? 'Zum Inhalt' : 'Skip to content'}</a>
-    <header><a className="wordmark" href="/"><img src="/quetax-logo.png" width="44" height="44" alt="" /> QUETAX</a>
+    <header><a className="wordmark" href="/"><img src="/quetax-mark-200.png" width="44" height="44" alt="" /> QUETAX</a>
       {page.path === '/services/' ? <a href={germanPage.path} hrefLang="de" lang="de">Deutsch</a>
         : <a href="/services/" hrefLang="en" lang="en">{de ? 'English' : 'All services'}</a>}
       <a className="pill" href={brief}>{de ? 'Projekt anfragen' : 'Start a project'}</a></header>

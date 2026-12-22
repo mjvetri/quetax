@@ -1,5 +1,5 @@
 import '../styles/chrome.css';
-const logo = '/quetax-logo.png';
+const logo = '/quetax-mark-200.png';
 
 const explore = [
   ['/services/', 'All services'],
@@ -21,7 +21,7 @@ export default function Footer() {
       <div className="wrap">
         <div className="foot-top">
           <div className="foot-brand">
-            <a className="foot-logo" href="#top" aria-label="Back to top"><img src={logo} height="52" alt="QUETAX" /></a>
+            <a className="foot-logo" href="#top" aria-label="Back to top"><img src={logo} width="52" height="52" alt="QUETAX" /></a>
             <p className="foot-tag">Build Intelligence. Automate Complexity. Engineer the Future.</p>
             <a className="foot-cta" href="#brief">Start Your AI Project <span aria-hidden="true">→</span></a>
           </div>
