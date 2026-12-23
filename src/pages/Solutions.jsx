@@ -60,13 +60,22 @@ export const solutions = [
     answer: 'Use extraction to read different supplier layouts. Apply fixed rules for quantities, prices and tolerances. A three-way match compares the invoice with both the purchase order and the receiving record. A missing receipt should leave the item open.',
     sample: 'A supplier invoices 12 units. The purchase order lists 12 but the warehouse confirms receipt of 10.',
     result: 'Show a two-unit difference, link the receiving record and send the line to the designated reviewer. Leave payment and posting decisions with the authorised team.',
+    worksheet: {
+      title: 'What does an invoice matching pilot deliver?',
+      intro: 'Start with a read-only test batch. For the fictional 12-unit invoice and 10-unit receipt, the pilot should produce three reviewable outputs.',
+      rows: [
+        ['Comparison record', 'Show invoice, order and receipt quantities on the same line. Record the two-unit difference and the document references used.'],
+        ['Exception queue', 'Mark the difference unresolved and identify who checks it. If a receipt is missing, record that separately and wait for the receiving record.'],
+        ['Pilot handover', 'Review the matching rules, examples that failed and the test results with accounts payable. Agree which ERP actions require a person before any write access is considered.'],
+      ],
+    },
     checks: [
       ['The same invoice arrives twice', 'Resend it with a different file name. Look up the supplier and invoice number before creating a second record.'],
       ['The units differ', 'Test a carton on an invoice against individual units on an order. Only apply a conversion that purchasing has approved.'],
       ['The ERP is unavailable', 'Keep the work pending, preserve the original reference and check for an existing record after the connection returns.'],
     ],
     measure: 'Compare field accuracy, missed differences, false alarms and reviewer time per invoice against the existing manual process.',
-    scope: 'Describe your ERP, supplier formats, average line count, receipt process and tolerance rules. Start with a mock invoice and matching order.',
+    scope: 'Estimate monthly invoice volume and typical line count. Name your ERP, receipt source and supplier formats, and explain the matching tolerances and review roles. Tell us whether a test export or an approved integration is available. Start with a fictional invoice, order and receipt.',
     action: 'Plan an invoice workflow',
   },
   {
