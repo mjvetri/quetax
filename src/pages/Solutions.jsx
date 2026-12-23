@@ -44,12 +44,12 @@ export const solutions = [
       ],
     },
     checks: [
-      ['A revised handbook', 'Replace a policy with a newer edition. Check that search finds the current copy and the link opens the passage used in the answer.'],
-      ['A restricted file', 'Ask the same question under two roles. The restricted role must receive neither a quote nor a title from the protected document.'],
+      ['A revised or withdrawn handbook', 'Replace a policy with a newer edition, then remove another policy from the approved collection. Check that the assistant cites the new edition and stops using withdrawn passages, including from cached answers, within the agreed update window.'],
+      ['A restricted file', 'Ask the same question under two roles. Then remove access from the permitted role and repeat the test. A restricted reader must receive neither a quote nor a title from the protected document.'],
       ['A scanned table', 'Compare the extracted value, unit and row label with the original page. Route unclear scans to review.'],
     ],
     measure: 'Score answer accuracy and citation accuracy independently. Track missing answers and reject any release that exposes restricted content.',
-    scope: 'Estimate the file count, languages, update frequency, scanned pages and permission groups. Include one invented question and the passage that answers it.',
+    scope: 'Estimate the file count, languages, scanned pages and permission groups. Name the source systems, who approves updates, how quickly changes must appear and who checks a failed sync. For a comparable pilot quote, agree on one document collection, a set of questions with expected passages, and a report showing which answers, citations and access tests passed. Include one invented question and the passage that answers it.',
     action: 'Scope a document assistant',
   },
   {
