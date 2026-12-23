@@ -159,6 +159,16 @@ test('each pilot links its service to the right brief and includes three checks'
   }
 });
 
+test('document Q&A pilot covers source withdrawal, access removal and quote inputs', () => {
+  const page = html.get('/solutions/document-qa/');
+  assert.match(page, /A revised or withdrawn handbook/);
+  assert.match(page, /stops using withdrawn passages, including from cached answers/);
+  assert.match(page, /remove access from the permitted role/);
+  assert.match(page, /who checks a failed sync/);
+  assert.match(page, /questions with expected passages/);
+  assert.match(page, /answers, citations and access tests passed/);
+});
+
 test('alternate links are reciprocal and limited to the two localised directories', () => {
   const editions = { en: '/services/', de: '/de/leistungen/' };
   for (const [path, page] of html) {
