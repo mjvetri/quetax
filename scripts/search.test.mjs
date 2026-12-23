@@ -189,7 +189,7 @@ test('the homepage links to every pilot and the German directory without JavaScr
   for (const path of [...paths, '/de/leistungen/']) {
     assert.ok(landing.includes('href="' + path + '"'), path);
   }
-  for (const topic of ['document-qa', 'lead-qualification']) {
+  for (const topic of ['document-qa', 'lead-qualification', 'invoice-matching']) {
     const page = html.get('/solutions/' + topic + '/');
     assert.equal(tags(page, /<dt>([^<]+)<\/dt>/g).length, 3);
     assert.equal(tags(page, /<dd>([^<]+)<\/dd>/g).length, 3);
