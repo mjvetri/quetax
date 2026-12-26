@@ -69,6 +69,14 @@ function Service({ service }) {
         <li><h3>Define a passing result</h3><p>Set a limit on invented fault codes. Test the original and fine-tuned models on the same unseen notes. If both pass, compare review time and running cost.</p></li>
       </ol>
     </section>}
+    {service.interest === 'systems' && <section className="pilot">
+      <h2>What should an AI workflow automation pilot cover?</h2>
+      <ol>
+        <li><h3>Map the work and approvals</h3><p>Choose one recurring process, such as a supplier onboarding request. List its trigger, required documents, systems, expected output, monthly volume and the person who approves an exception.</p></li>
+        <li><h3>Test an interrupted run</h3><p>Suppose the supplier record was created but the document upload timed out. Keep the request reference and completed step. Check for the existing record before resuming; leave uncertain results for a reviewer instead of creating another supplier.</p></li>
+        <li><h3>Agree on a handover</h3><p>Compare completion time and reviewer effort with the manual process. Ask for a test report showing where work stopped, which steps can be retried and who handles unresolved cases. Identify any separate integration and running costs before agreeing on a wider rollout.</p></li>
+      </ol>
+    </section>}
     {service.columns.map(group => <section key={group.title} className="service-row">
       <h2>{group.title}</h2><OfferList services={group.services} />
     </section>)}

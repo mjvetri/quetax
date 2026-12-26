@@ -169,6 +169,16 @@ test('document Q&A pilot covers source withdrawal, access removal and quote inpu
   assert.match(page, /answers, citations and access tests passed/);
 });
 
+test('workflow pilot explains scope, safe retry and handover', () => {
+  const page = html.get('/services/systems/');
+  assert.match(page, /What should an AI workflow automation pilot cover/);
+  assert.match(page, /Keep the request reference and completed step/);
+  assert.match(page, /Check for the existing record before resuming/);
+  assert.match(page, /monthly volume and the person who approves an exception/);
+  assert.match(page, /test report showing where work stopped/);
+  assert.match(page, /separate integration and running costs/);
+});
+
 test('alternate links are reciprocal and limited to the two localised directories', () => {
   const editions = { en: '/services/', de: '/de/leistungen/' };
   for (const [path, page] of html) {
